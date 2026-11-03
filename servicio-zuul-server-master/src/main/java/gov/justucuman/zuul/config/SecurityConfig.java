@@ -36,7 +36,12 @@ public class SecurityConfig {
                 .pathMatchers("/api/security/**").permitAll()
 
                 // proyungas-gestor routes
-                .pathMatchers(HttpMethod.GET, "/api/gestor/**").hasAuthority("ROLE_ADMIN")
+                .pathMatchers(HttpMethod.GET, "/api/gestor/users/**")
+                    .hasAnyAuthority("ROLE_ADMIN", "ROLE_SOLICITANTE", "ROLE_USER")
+                .pathMatchers(HttpMethod.POST, "/api/gestor/users/**").hasAuthority("ROLE_ADMIN")
+                .pathMatchers(HttpMethod.PUT, "/api/gestor/users/**").hasAuthority("ROLE_ADMIN")
+                .pathMatchers(HttpMethod.GET, "/api/gestor/**")
+                    .hasAnyAuthority("ROLE_ADMIN", "ROLE_SOLICITANTE", "ROLE_USER")
                 .pathMatchers(HttpMethod.POST, "/api/gestor/**").hasAuthority("ROLE_ADMIN")
                 .pathMatchers(HttpMethod.PUT, "/api/gestor/**").hasAuthority("ROLE_ADMIN")
                 .pathMatchers(HttpMethod.DELETE, "/api/gestor/**").hasAuthority("ROLE_ADMIN")
