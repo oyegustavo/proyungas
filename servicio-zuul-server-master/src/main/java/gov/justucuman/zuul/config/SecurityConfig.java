@@ -47,7 +47,8 @@ public class SecurityConfig {
                 .pathMatchers(HttpMethod.DELETE, "/api/gestor/**").hasAuthority("ROLE_ADMIN")
 
                 // proyungas-files routes
-                .pathMatchers("/api/files/**").hasAuthority("ROLE_ADMIN")
+                .pathMatchers("/api/files/**")
+                    .hasAnyAuthority("ROLE_ADMIN", "ROLE_SOLICITANTE", "ROLE_USER")
 
                 // everything else requires authentication
                 .anyExchange().authenticated()
