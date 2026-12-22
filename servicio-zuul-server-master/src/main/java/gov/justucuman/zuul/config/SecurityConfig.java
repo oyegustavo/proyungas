@@ -81,17 +81,29 @@ public class SecurityConfig {
                 .pathMatchers(
                     HttpMethod.POST,
                     "/api/gestor/**"
-                ).hasAuthority("ROLE_ADMIN")
+                ).hasAnyAuthority(
+                        "ROLE_ADMIN",
+                        "ROLE_SOLICITANTE",
+                        "ROLE_USER"
+                    )
 
                 .pathMatchers(
                     HttpMethod.PUT,
                     "/api/gestor/**"
-                ).hasAuthority("ROLE_ADMIN")
+                ).hasAnyAuthority(
+                        "ROLE_ADMIN",
+                        "ROLE_SOLICITANTE",
+                        "ROLE_USER"
+                    )
 
                 .pathMatchers(
                     HttpMethod.DELETE,
                     "/api/gestor/**"
-                ).hasAuthority("ROLE_ADMIN")
+                ).hasAnyAuthority(
+                        "ROLE_ADMIN",
+                        "ROLE_SOLICITANTE",
+                        "ROLE_USER"
+                    )
 
                 // proyungas-files routes
                 .pathMatchers("/api/files/**")
